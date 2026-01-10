@@ -10,6 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateTaskDto = void 0;
+const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
 class CreateTaskDto {
@@ -30,6 +31,7 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 'todo', enum: ['todo', 'in-progress', 'completed'] }),
     (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsIn)(['todo', 'in-progress', 'completed']),
     __metadata("design:type", String)
 ], CreateTaskDto.prototype, "status", void 0);
@@ -41,13 +43,15 @@ __decorate([
 ], CreateTaskDto.prototype, "deadline", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 1 }),
-    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], CreateTaskDto.prototype, "projectId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ example: 1 }),
-    (0, class_validator_1.IsNumber)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], CreateTaskDto.prototype, "userId", void 0);

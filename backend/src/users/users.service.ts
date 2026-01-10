@@ -1,14 +1,18 @@
-﻿import { Injectable } from '@nestjs/common';
+﻿import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../entities/user.entity';
+import { Task } from '../entities/task.entity';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User)
     private usersRepository: Repository<User>,
+    @InjectRepository(Task)
+    private tasksRepository: Repository<Task>,
   ) {}
 
   async create(createUserDto: CreateUserDto): Promise<User> {
@@ -21,18 +25,34 @@ export class UsersService {
   }
 
   async findOne(id: number): Promise<User> {
-    return await this.usersRepository.findOne({ 
+    const user = await this.usersRepository.findOne({ 
       where: { id }, 
       relations: ['tasks'] 
     });
+    if (!user) {
+      throw new NotFoundException(`User with id ${id} not found`);
+    }
+    return user;
   }
 
-  async update(id: number, updateUserDto: Partial<CreateUserDto>): Promise<User> {
+  async update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
+    if (!updateUserDto || Object.keys(updateUserDto).length === 0) {
+      throw new BadRequestException('Provide at least one field to update (name or email).');
+    }
+
+    // ensure user exists
+    await this.findOne(id);
+
     await this.usersRepository.update(id, updateUserDto);
     return this.findOne(id);
   }
 
   async remove(id: number): Promise<void> {
+    // ensure user exists
+    await this.findOne(id);
+
+    // delete tasks first to avoid FK constraint errors in SQLite
+    await this.tasksRepository.delete({ userId: id });
     await this.usersRepository.delete(id);
   }
 }

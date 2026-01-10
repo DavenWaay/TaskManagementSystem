@@ -17,9 +17,11 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const project_entity_1 = require("../entities/project.entity");
+const task_entity_1 = require("../entities/task.entity");
 let ProjectsService = class ProjectsService {
-    constructor(projectsRepository) {
+    constructor(projectsRepository, tasksRepository) {
         this.projectsRepository = projectsRepository;
+        this.tasksRepository = tasksRepository;
     }
     async create(createProjectDto) {
         const project = this.projectsRepository.create(createProjectDto);
@@ -29,16 +31,26 @@ let ProjectsService = class ProjectsService {
         return await this.projectsRepository.find({ relations: ['tasks'] });
     }
     async findOne(id) {
-        return await this.projectsRepository.findOne({
+        const project = await this.projectsRepository.findOne({
             where: { id },
             relations: ['tasks', 'tasks.user']
         });
+        if (!project) {
+            throw new common_1.NotFoundException(`Project with id ${id} not found`);
+        }
+        return project;
     }
     async update(id, updateProjectDto) {
+        if (!updateProjectDto || Object.keys(updateProjectDto).length === 0) {
+            throw new common_1.BadRequestException('Provide at least one field to update.');
+        }
+        await this.findOne(id);
         await this.projectsRepository.update(id, updateProjectDto);
         return this.findOne(id);
     }
     async remove(id) {
+        await this.findOne(id);
+        await this.tasksRepository.delete({ projectId: id });
         await this.projectsRepository.delete(id);
     }
 };
@@ -46,6 +58,8 @@ exports.ProjectsService = ProjectsService;
 exports.ProjectsService = ProjectsService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(project_entity_1.Project)),
-    __metadata("design:paramtypes", [typeorm_2.Repository])
+    __param(1, (0, typeorm_1.InjectRepository)(task_entity_1.Task)),
+    __metadata("design:paramtypes", [typeorm_2.Repository,
+        typeorm_2.Repository])
 ], ProjectsService);
 //# sourceMappingURL=projects.service.js.map

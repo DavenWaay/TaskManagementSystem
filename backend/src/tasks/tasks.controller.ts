@@ -2,6 +2,7 @@
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskDto } from './dto/update-task.dto';
 
 @ApiTags('tasks')
 @Controller('tasks')
@@ -34,7 +35,7 @@ export class TasksController {
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update task' })
-  update(@Param('id') id: string, @Body() updateTaskDto: Partial<CreateTaskDto>) {
+  update(@Param('id') id: string, @Body() updateTaskDto: UpdateTaskDto) {
     return this.tasksService.update(+id, updateTaskDto);
   }
 

@@ -1,11 +1,11 @@
 ﻿import React from 'react';
-import Dashboard from './components/Dashboard';
+import TaskBoard from './components/TaskBoard';
 import './App.css';
 
 function App() {
   return (
     <div className="App">
-      <Dashboard />
+      <TaskBoard />
     </div>
   );
 }

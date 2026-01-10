@@ -45,12 +45,12 @@ __decorate([
     __metadata("design:type", Number)
 ], Task.prototype, "userId", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => project_entity_1.Project, project => project.tasks),
+    (0, typeorm_1.ManyToOne)(() => project_entity_1.Project, project => project.tasks, { onDelete: 'CASCADE' }),
     (0, typeorm_1.JoinColumn)({ name: 'projectId' }),
     __metadata("design:type", project_entity_1.Project)
 ], Task.prototype, "project", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, user => user.tasks),
+    (0, typeorm_1.ManyToOne)(() => user_entity_1.User, user => user.tasks, { onDelete: 'CASCADE' }),
     (0, typeorm_1.JoinColumn)({ name: 'userId' }),
     __metadata("design:type", user_entity_1.User)
 ], Task.prototype, "user", void 0);

@@ -1,6 +1,6 @@
-# Flowdesk (Activity 7) — Task Management System
+# TaskBoard — Task Management System
 
-Flowdesk is a simple full‑stack app for managing **projects**, **tasks**, and **users**. Tasks belong to projects, are assigned to users, and have a **deadline** and **status** (To Do / In Progress / Completed).
+TaskBoard is a simple full‑stack app for managing **projects**, **tasks**, and **users**. Tasks belong to projects, are assigned to users, and have a **deadline** and a **status** (To Do / In Progress / Completed).
 
 ## Tech
 
@@ -33,5 +33,5 @@ UI: http://localhost:5173
 
 ## Notes
 
-- The frontend includes **Light/Dark mode** (theme toggle in the header).
+- The UI uses a **project sidebar + task board** layout (by status), so it looks different from other Activity 7 submissions.
 - SQLite DB file is created automatically on first run.

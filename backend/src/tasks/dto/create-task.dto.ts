@@ -1,4 +1,5 @@
-﻿import { IsString, IsNotEmpty, IsNumber, IsDateString, IsIn } from 'class-validator';
+﻿import { Type } from 'class-transformer';
+import { IsDateString, IsIn, IsInt, IsNotEmpty, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateTaskDto {
@@ -14,6 +15,7 @@ export class CreateTaskDto {
 
   @ApiProperty({ example: 'todo', enum: ['todo', 'in-progress', 'completed'] })
   @IsString()
+  @IsNotEmpty()
   @IsIn(['todo', 'in-progress', 'completed'])
   status: string;
 
@@ -23,12 +25,14 @@ export class CreateTaskDto {
   deadline: string;
 
   @ApiProperty({ example: 1 })
-  @IsNumber()
+  @Type(() => Number)
+  @IsInt()
   @IsNotEmpty()
   projectId: number;
 
   @ApiProperty({ example: 1 })
-  @IsNumber()
+  @Type(() => Number)
+  @IsInt()
   @IsNotEmpty()
   userId: number;
 }

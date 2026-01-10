@@ -31,10 +31,14 @@ let TasksService = class TasksService {
         });
     }
     async findOne(id) {
-        return await this.tasksRepository.findOne({
+        const task = await this.tasksRepository.findOne({
             where: { id },
             relations: ['project', 'user']
         });
+        if (!task) {
+            throw new common_1.NotFoundException(`Task with id ${id} not found`);
+        }
+        return task;
     }
     async findByProject(projectId) {
         return await this.tasksRepository.find({
@@ -43,10 +47,15 @@ let TasksService = class TasksService {
         });
     }
     async update(id, updateTaskDto) {
+        if (!updateTaskDto || Object.keys(updateTaskDto).length === 0) {
+            throw new common_1.BadRequestException('Provide at least one field to update.');
+        }
+        await this.findOne(id);
         await this.tasksRepository.update(id, updateTaskDto);
         return this.findOne(id);
     }
     async remove(id) {
+        await this.findOne(id);
         await this.tasksRepository.delete(id);
     }
 };

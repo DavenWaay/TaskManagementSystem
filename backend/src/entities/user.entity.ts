@@ -12,6 +12,8 @@ export class User {
   @Column()
   email: string;
 
-  @OneToMany(() => Task, task => task.user)
+  @OneToMany(() => Task, task => task.user, {
+    cascade: ['remove'],
+  })
   tasks: Task[];
 }

@@ -18,6 +18,8 @@ export class Project {
   @Column({ type: 'date' })
   endDate: string;
 
-  @OneToMany(() => Task, task => task.project)
+  @OneToMany(() => Task, task => task.project, {
+    cascade: ['remove'],
+  })
   tasks: Task[];
 }

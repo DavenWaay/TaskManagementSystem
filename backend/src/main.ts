@@ -10,7 +10,14 @@ async function bootstrap() {
   app.enableCors();
   
   // Enable validation
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+      transformOptions: { enableImplicitConversion: true },
+    }),
+  );
   
   // Swagger setup
   const config = new DocumentBuilder()
